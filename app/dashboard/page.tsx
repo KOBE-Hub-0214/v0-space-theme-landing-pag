@@ -3636,39 +3636,37 @@ function CreateForexContent({ onBack, onComplete }: { onBack: () => void, onComp
             </div>
           </div>
 
-          {/* Exchange Date */}
-          <div className="flex items-center gap-3 py-3 mb-3 border-t border-gray-100">
-            <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center flex-shrink-0">
-              <Calendar className="h-4 w-4 text-gray-400" />
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-sm text-gray-500">兑换日期</span>
-              <div className="text-sm font-medium text-gray-900 border border-gray-200 rounded px-3 py-1.5 bg-white">
-                {exchangeDate.split("-").join("/")}
+          {/* Exchange Date & Rate */}
+          <div className="py-4 border-y border-gray-100 mb-4 space-y-3">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center flex-shrink-0">
+                <Calendar className="h-4 w-4 text-gray-400" />
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-sm text-gray-500">兑换日期</span>
+                <span className="text-sm font-medium text-gray-900 border border-gray-200 rounded px-3 py-1.5 bg-white">
+                  {exchangeDate.replace(/-/g, "/")}
+                </span>
               </div>
             </div>
-          </div>
 
-          {/* Exchange Rate - Only show when platform selected */}
-          {selectedPlatform && currentRate && (
-            <div className="flex items-center gap-3 py-3 mb-3 border-t border-gray-100">
-              <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center flex-shrink-0">
-                <RefreshCw className="h-4 w-4 text-blue-500" />
-              </div>
-              <div>
-                <div className="text-sm text-gray-500">当前汇率</div>
-                <div className="font-medium text-blue-600">1 {buyCurrency} = {currentRate.toFixed(6)} {sellCurrency}</div>
-                <div className="text-xs text-gray-400 flex items-center gap-1 mt-0.5">
-                  更新于 18:11:00 
-                  <RefreshCw className="h-3 w-3 text-green-500" />
+            {selectedPlatform && currentRate && (
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center flex-shrink-0">
+                  <RefreshCw className="h-4 w-4 text-blue-500" />
                 </div>
-                <button className="text-xs text-purple-600 hover:underline mt-0.5">显示汇率历史</button>
+                <div>
+                  <span className="text-sm text-gray-500">当前汇率</span>
+                  <div className="font-medium text-blue-600">1 {buyCurrency} = {currentRate.toFixed(6)} {sellCurrency}</div>
+                  <div className="text-xs text-gray-400 flex items-center gap-1">
+                    更新于 18:11:00 
+                    <RefreshCw className="h-3 w-3 text-green-500" />
+                  </div>
+                  <button className="text-xs text-purple-600 hover:underline">显示汇率历史</button>
+                </div>
               </div>
-            </div>
-          )}
-
-          {/* Divider before Buy section */}
-          <div className="border-t border-gray-100 pt-3"></div>
+            )}
+          </div>
 
           {/* Buy Section */}
           <div className="mb-4">
@@ -3740,39 +3738,32 @@ function CreateForexContent({ onBack, onComplete }: { onBack: () => void, onComp
                   <div
                     key={platform}
                     onClick={() => handlePlatformSelect(platform)}
-                    className={`relative border-2 rounded-xl p-4 cursor-pointer transition-all ${
+                    className={`relative border rounded-lg p-4 cursor-pointer transition-all ${
                       isSelected 
-                        ? "border-purple-500 bg-purple-50 shadow-md" 
+                        ? "border-purple-500 bg-purple-50 ring-2 ring-purple-200" 
                         : isBest 
-                          ? "border-green-500 bg-gradient-to-r from-green-50 to-emerald-50 shadow-sm" 
+                          ? "border-green-400 bg-green-50 hover:border-green-500" 
                           : "border-gray-200 hover:border-purple-300 hover:bg-gray-50"
                     }`}
                   >
                     {isBest && (
-                      <div className="absolute -top-3 left-4 flex items-center gap-1 bg-gradient-to-r from-green-500 to-emerald-500 text-white text-xs px-3 py-1 rounded-full shadow-sm">
-                        <svg className="h-3 w-3" fill="currentColor" viewBox="0 0 20 20">
-                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                        </svg>
-                        <span className="font-semibold">最优推荐</span>
-                      </div>
+                      <span className="absolute -top-2 right-3 bg-green-500 text-white text-xs px-2 py-0.5 rounded-full">
+                        最优汇率
+                      </span>
                     )}
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                          isSelected 
-                            ? "bg-purple-600 border-purple-600" 
-                            : "border-gray-300 bg-white"
-                        }`}>
-                          {isSelected && (
+                        {isSelected && (
+                          <div className="w-5 h-5 rounded-full bg-purple-600 flex items-center justify-center">
                             <svg className="h-3 w-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                             </svg>
-                          )}
-                        </div>
-                        <span className={`font-medium ${isBest ? "text-green-700" : "text-gray-900"}`}>{platform}</span>
+                          </div>
+                        )}
+                        <span className="font-medium text-gray-900">{platform}</span>
                       </div>
                       <div className="text-right">
-                        <div className={`font-bold text-lg ${isBest ? "text-green-600" : isSelected ? "text-purple-600" : "text-gray-700"}`}>
+                        <div className={`font-bold ${isBest ? "text-green-600" : "text-purple-600"}`}>
                           1 {buyCurrency} = {rate?.toFixed(6)} {sellCurrency}
                         </div>
                         <div className="text-xs text-gray-400">更新于 18:11:01</div>
